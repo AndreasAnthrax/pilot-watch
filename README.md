@@ -206,10 +206,11 @@ real at the file level and not real at the system level. Documented here rather 
 
 Verified against the running system on 2026-08-25, not inherited from the docs.
 
-- **10 of 55 watches (18%) fail every single cycle.** All ten `sector_etf_momentum_*` scrape
-  watches error with `Connection refused` — nothing is listening on camofox `:9377`. This has been
-  the case for every one of today's 41 runs. The failure is invisible downstream: RADAR's
-  `sector-momentum` lane doesn't error, it just receives nothing.
+- ~~**10 of 55 watches (18%) fail every single cycle.**~~ **FIXED 2026-08-25.** All ten
+  `sector_etf_momentum_*` scrape watches had been erroring with `Connection refused` for 12 days —
+  nothing was listening on camofox `:9377`. Now `checked=55 degraded=0`. See
+  [*Outage post-mortem*](#outage-post-mortem-2026-08-25) below; the root cause was four stacked
+  failures, none of which reported anything.
 - **`WATCH_ROADMAP.md` contradicts itself** — line 3 says "Only v1 is built" while lines 27/38/48
   mark v3/v4/v5 BUILT, and v2 is marked "⏳ FUTURE" though it ships in the code.
 - **The `_comment` field in `watchlist.json` is stale** — it documents 5 adapters; 9 exist.
@@ -223,6 +224,42 @@ Verified against the running system on 2026-08-25, not inherited from the docs.
   `PILOT_WATCH_HOME`, so they cannot route artifacts for any REFLEX variant.
 - **`--dry-run` is documented in both downstream tools but never parsed** — it's only the
   else-branch of `--send`.
+
+---
+
+## Outage post-mortem (2026-08-25)
+
+Ten of 55 watches — every `scrape` watch — failed on every cycle for **12 days** while the system
+reported healthy. Worth recording, because the interesting part is not the breakage but why
+nothing said so.
+
+**Four stacked failures, each hiding the next:**
+
+1. **Homebrew broke the `node@22` binary.** `node@22` links `libsimdutf.31.dylib`, a symlink into
+   the `simdutf/8.0.0` keg. Homebrew upgraded to 9.0.0 (which ships `.34`) and removed 8.0.0. The
+   symlink survived pointing at nothing, so `node` itself died with a `dyld` error.
+2. **The self-heal pointed at a path that no longer existed.** `run_radar.sh` hardcoded
+   `Cellar/node@22/22.22.0/bin` — a *patch version* in a path. The bump to 22.23.2 deleted that
+   directory. The self-heal ran every 30 min, failed, waited 30 s for a health check that would
+   never pass, and **logged nothing**.
+3. **The browser binary was missing.** `~/Library/Caches/camoufox/` was gone (~298 MB, fetched
+   separately from the npm package). The restore hook is `npx camoufox-js fetch || true` — the
+   `|| true` had silently swallowed a failed fetch.
+4. **Native module ABI mismatch.** `better-sqlite3` was compiled for node 22's
+   `NODE_MODULE_VERSION 127`; camoufox can't launch without it.
+
+**Fixes applied:** reinstalled `node@22`; re-fetched the Camoufox browser; restored the
+`better-sqlite3` prebuilt; and repointed the self-heal at the version-independent
+`/opt/homebrew/opt/node@22/bin` so a patch bump can't repeat this.
+
+**Verified after:** `checked=55 changed=4 first_seen=0 unchanged=51 degraded=0`.
+
+**The actual lesson.** Every failure in this chain was *silent* — a dangling symlink, a `|| true`,
+a self-heal that never reported, and a watchdog measuring liveness instead of health. The
+architecture's characteristic failure mode is **silent starvation**: a starved lane doesn't error,
+it just receives nothing, and "no artifacts" is indistinguishable from "no news." RADAR's watchdog
+was consequently patched to read *this* half's log and alert when >15 % of watches are degraded,
+rather than only checking that a cycle wrote a line.
 
 ---
 
