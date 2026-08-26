@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-08-25T22:29:10",
+  "checked": 55,
+  "changed": 2,
+  "first_seen": 0,
+  "unchanged": 43,
+  "degraded": 10,
+  "skipped_disabled": 0,
+  "skipped_not_due": 0,
+  "artifacts": [
+    "$HOME/.openclaw/workspace/pilot/watch/artifacts/ollama_gh_latest_20260825_222921.md",
+    "$HOME/.openclaw/workspace/pilot/watch/artifacts/trump_tariff_megacaps_20260825_222948.md"
+  ],
+  "errors": [
+    "sector_etf_momentum_cibr: RuntimeError: scrape failed (super_scraper + camofox): <urlopen error [Errno 61] Connection refused>",
+    "sector_etf_momentum_skyy: RuntimeError: scrape failed (super_scraper + camofox): <urlopen error [Errno 61] Connection refused>",
+    "sector_etf_momentum_kbwb: RuntimeError: scrape failed (super_scraper + camofox): <urlopen error [Errno 61] Connection refused>",
+    "sector_etf_momentum_copx: RuntimeError: scrape failed (super_scraper + camofox): <urlopen error [Errno 61] Connection refused>",
+    "sector_etf_momentum_pjp: RuntimeError: scrape failed (super_scraper + camofox): <urlopen error [Errno 61] Connection refused>",
+    "sector_etf_momentum_ppa: RuntimeError: scrape failed (super_scraper + camofox): <urlopen error [Errno 61] Connection refused>",
+    "sector_etf_momentum_slx: RuntimeError: scrape failed (super_scraper + camofox): <urlopen error [Errno 61] Connection refused>",
+    "sector_etf_momentum_xlk: RuntimeError: scrape failed (super_scraper + camofox): <urlopen error [Errno 61] Connection refused>",
+    "sector_etf_momentum_jets: RuntimeError: scrape failed (super_scraper + camofox): <urlopen error [Errno 61] Connection refused>",
+    "sector_etf_momentum_kbwp: RuntimeError: scrape failed (super_scraper + camofox): <urlopen error [Errno 61] Connection refused>"
+  ]
+}

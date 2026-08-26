@@ -1,0 +1,71 @@
+{
+  "_comment": "PILOT Watch — approved sources only. You edit this by hand; nothing is auto-added. `source` adapters: static_url (mode hash|text|regex on a URL), github_release (repo owner/name), pypi_version (package), rss (url to an RSS/Atom feed), harvests (tool recent_uploads|trends + args; reads the HARVEST MCP via its own venv — Harvests stays a source adapter, never merged into core; DEGRADES cleanly if its Postgres is down). Per-watch: enabled (default true), min_interval_sec (radar cadence cap).",
+  "_config": {
+    "rate_limit_sec": 2.0,
+    "min_interval_sec": 3600
+  },
+  "watches": [
+    {"name": "camoufox_releases", "source": "static_url", "url": "https://github.com/daijro/camoufox/releases", "mode": "regex", "extract": "v\\d+\\.\\d+\\.\\d+(?:-[a-z]+\\.\\d+)?"},
+    {"name": "ytdlp_releases", "source": "static_url", "url": "https://github.com/yt-dlp/yt-dlp/releases", "mode": "regex", "extract": "\\d{4}\\.\\d{2}\\.\\d{2}"},
+    {"name": "fastapi_pypi", "source": "static_url", "url": "https://pypi.org/project/fastapi/", "mode": "regex", "extract": "fastapi \\d+\\.\\d+\\.\\d+"},
+    {"name": "nextjs_gh_stable", "source": "github_release", "repo": "vercel/next.js"},
+    {"name": "ollama_gh_latest", "source": "github_release", "repo": "ollama/ollama"},
+    {"name": "fastapi_pypi_json", "source": "pypi_version", "package": "fastapi"},
+    {"name": "moviepy_pypi_json", "source": "pypi_version", "package": "moviepy"},
+    {"name": "ytdlp_rss", "source": "rss", "url": "https://github.com/yt-dlp/yt-dlp/releases.atom"},
+    {"name": "harvest_top_upload", "source": "harvests", "tool": "recent_uploads", "args": {"within_hours": 48, "min_views": 1000}, "min_interval_sec": 21600, "enabled": true},
+
+    {"name": "geopolitical_reuters_world", "source": "rss", "url": "https://news.google.com/rss/search?q=geopolitics+when:1d&hl=en-US&gl=US&ceid=US:en", "min_interval_sec": 1800, "enabled": true},
+    {"name": "world_bbc", "source": "rss", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "min_interval_sec": 1800, "enabled": true},
+    {"name": "world_ap_top", "source": "rss", "url": "https://news.google.com/rss/search?q=breaking+world+news+when:1d&hl=en-US&gl=US&ceid=US:en", "min_interval_sec": 1800, "enabled": true},
+    {"name": "trump_tariff_markets", "source": "rss", "url": "https://news.google.com/rss/search?q=Trump+tariff+OR+sanctions+stocks+when:1d&hl=en-US&gl=US&ceid=US:en", "min_interval_sec": 1800, "enabled": true},
+    {"name": "trump_breaking", "source": "rss", "url": "https://news.google.com/rss/search?q=Trump+when:1d&hl=en-US&gl=US&ceid=US:en", "min_interval_sec": 1800, "enabled": true},
+
+    {"name": "news_chip_export_controls", "source": "rss", "url": "https://news.google.com/rss/search?q=chip+export+controls+China+Nvidia+OR+AMD+when:1d&hl=en-US&gl=US&ceid=US:en", "min_interval_sec": 1800, "enabled": true},
+    {"name": "trump_tariff_megacaps", "source": "rss", "url": "https://news.google.com/rss/search?q=Trump+tariff+Apple+OR+Tesla+OR+semiconductor+when:1d&hl=en-US&gl=US&ceid=US:en", "min_interval_sec": 1800, "enabled": true},
+    {"name": "news_crypto_regulation", "source": "rss", "url": "https://news.google.com/rss/search?q=SEC+crypto+OR+Bitcoin+regulation+Coinbase+OR+MicroStrategy+when:1d&hl=en-US&gl=US&ceid=US:en", "min_interval_sec": 1800, "enabled": true},
+    {"name": "news_us_sanctions", "source": "rss", "url": "https://news.google.com/rss/search?q=US+sanctions+technology+company+when:1d&hl=en-US&gl=US&ceid=US:en", "min_interval_sec": 1800, "enabled": true},
+
+    {"name": "fed_fomc_release", "source": "rss", "url": "https://www.federalreserve.gov/feeds/press_monetary.xml", "min_interval_sec": 3600, "enabled": true},
+
+    {"name": "earnings_report", "source": "rss", "url": "https://news.google.com/rss/search?q=earnings+beat+OR+miss+revenue+EPS+when:1d&hl=en-US&gl=US&ceid=US:en", "min_interval_sec": 1800, "enabled": true},
+
+    {"name": "cve_security", "source": "rss", "url": "https://news.google.com/rss/search?q=(FastAPI+OR+Redis+OR+Ollama+OR+Next.js+OR+PostgreSQL+OR+yt-dlp+OR+nginx+OR+Python)+(vulnerability+OR+CVE+OR+exploit)+when:2d&hl=en-US&gl=US&ceid=US:en", "min_interval_sec": 3600, "enabled": true},
+
+    {"name": "polymarket_uefa_win_2026_world_cup", "source": "polymarket", "market_id": "840929", "url": "https://polymarket.com/event/will-europe-win-the-2026-fifa-world-cup", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_france_win_the_2026_fifa_world_cup_924", "source": "polymarket", "market_id": "558936", "url": "https://polymarket.com/event/will-france-win-the-2026-fifa-world-cup-924", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_portugal_win_the_2026_fifa_world_cup_912", "source": "polymarket", "market_id": "558940", "url": "https://polymarket.com/event/will-portugal-win-the-2026-fifa-world-cup-912", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_spain_win_the_2026_fifa_world_cup_963", "source": "polymarket", "market_id": "558934", "url": "https://polymarket.com/event/will-spain-win-the-2026-fifa-world-cup-963", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_the_san_antonio_spurs_win_the_2026_nba_f", "source": "polymarket", "market_id": "553866", "url": "https://polymarket.com/event/will-the-san-antonio-spurs-win-the-2026-nba-finals", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_argentina_win_the_2026_fifa_world_cup_24", "source": "polymarket", "market_id": "558938", "url": "https://polymarket.com/event/will-argentina-win-the-2026-fifa-world-cup-245", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_brazil_win_the_2026_fifa_world_cup_183", "source": "polymarket", "market_id": "558937", "url": "https://polymarket.com/event/will-brazil-win-the-2026-fifa-world-cup-183", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_england_win_the_2026_fifa_world_cup_937", "source": "polymarket", "market_id": "558935", "url": "https://polymarket.com/event/will-england-win-the-2026-fifa-world-cup-937", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_the_new_york_knicks_win_the_2026_nba_fin", "source": "polymarket", "market_id": "553858", "url": "https://polymarket.com/event/will-the-new-york-knicks-win-the-2026-nba-finals", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_gavin_newsom_win_the_2028_democratic_pre", "source": "polymarket", "market_id": "559652", "url": "https://polymarket.com/event/will-gavin-newsom-win-the-2028-democratic-presidential-nomination-568", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_gavin_newsom_win_the_2028_us_presidentia", "source": "polymarket", "market_id": "561230", "url": "https://polymarket.com/event/will-gavin-newsom-win-the-2028-us-presidential-election", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_jd_vance_win_the_2028_us_presidential_el", "source": "polymarket", "market_id": "561229", "url": "https://polymarket.com/event/will-jd-vance-win-the-2028-us-presidential-election", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_jd_vance_win_the_2028_republican_preside", "source": "polymarket", "market_id": "561974", "url": "https://polymarket.com/event/will-jd-vance-win-the-2028-republican-presidential-nomination", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_alexandria_ocasio_cortez_win_the_2028_de", "source": "polymarket", "market_id": "559653", "url": "https://polymarket.com/event/will-alexandria-ocasio-cortez-win-the-2028-democratic-presidential-nomination-653", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_kamala_harris_win_the_2028_democratic_pr", "source": "polymarket", "market_id": "559658", "url": "https://polymarket.com/event/will-kamala-harris-win-the-2028-democratic-presidential-nomination-641", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_jon_ossoff_win_the_2028_democratic_presi", "source": "polymarket", "market_id": "559661", "url": "https://polymarket.com/event/will-jon-ossoff-win-the-2028-democratic-presidential-nomination-885", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_jesus_christ_return_before_gta_vi_665", "source": "polymarket", "market_id": "540819", "url": "https://polymarket.com/event/will-jesus-christ-return-before-gta-vi-665", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_tucker_carlson_win_the_2028_republican_p", "source": "polymarket", "market_id": "561996", "url": "https://polymarket.com/event/will-tucker-carlson-win-the-2028-republican-presidential-nomination", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_marco_rubio_win_the_2028_us_presidential", "source": "polymarket", "market_id": "561234", "url": "https://polymarket.com/event/will-marco-rubio-win-the-2028-us-presidential-election", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_xi_jinping_out_before_2027", "source": "polymarket", "market_id": "559651", "url": "https://polymarket.com/event/xi-jinping-out-before-2027", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_marco_rubio_win_the_2028_republican_pres", "source": "polymarket", "market_id": "561975", "url": "https://polymarket.com/event/will-marco-rubio-win-the-2028-republican-presidential-nomination", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_renan_santos_win_the_2026_brazilian_pres", "source": "polymarket", "market_id": "601825", "url": "https://polymarket.com/event/will-renan-santos-win-the-2026-brazilian-presidential-election", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_flvio_bolsonaro_win_the_2026_brazilian_p", "source": "polymarket", "market_id": "601826", "url": "https://polymarket.com/event/will-flvio-bolsonaro-win-the-2026-brazilian-presidential-election", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+    {"name": "polymarket_luiz_incio_lula_da_silva_win_the_2026_br", "source": "polymarket", "market_id": "601819", "url": "https://polymarket.com/event/will-luiz-incio-lula-da-silva-win-the-2026-brazilian-presidential-election", "bucket": 0.05, "min_interval_sec": 1800, "enabled": true},
+
+    {"name": "sector_etf_momentum_cibr", "source": "scrape", "url": "https://x.com/search?q=%24CIBR&src=cashtag_click", "browser": true, "mode": "hash", "title": "Sector ETF momentum: Cybersecurity ($CIBR) score 94", "sector": "Cybersecurity", "ticker": "CIBR", "momentum_score": 94, "min_interval_sec": 1800, "enabled": true},
+    {"name": "sector_etf_momentum_skyy", "source": "scrape", "url": "https://x.com/search?q=%24SKYY&src=cashtag_click", "browser": true, "mode": "hash", "title": "Sector ETF momentum: Cloud Computing ($SKYY) score 91", "sector": "Cloud Computing", "ticker": "SKYY", "momentum_score": 91, "min_interval_sec": 1800, "enabled": true},
+    {"name": "sector_etf_momentum_kbwb", "source": "scrape", "url": "https://x.com/search?q=%24KBWB&src=cashtag_click", "browser": true, "mode": "hash", "title": "Sector ETF momentum: Banks ($KBWB) score 86", "sector": "Banks", "ticker": "KBWB", "momentum_score": 86, "min_interval_sec": 1800, "enabled": true},
+    {"name": "sector_etf_momentum_copx", "source": "scrape", "url": "https://x.com/search?q=%24COPX&src=cashtag_click", "browser": true, "mode": "hash", "title": "Sector ETF momentum: Copper Miners ($COPX) score 85", "sector": "Copper Miners", "ticker": "COPX", "momentum_score": 85, "min_interval_sec": 1800, "enabled": true},
+    {"name": "sector_etf_momentum_pjp", "source": "scrape", "url": "https://x.com/search?q=%24PJP&src=cashtag_click", "browser": true, "mode": "hash", "title": "Sector ETF momentum: Pharmaceuticals ($PJP) score 85", "sector": "Pharmaceuticals", "ticker": "PJP", "momentum_score": 85, "min_interval_sec": 1800, "enabled": true},
+    {"name": "sector_etf_momentum_ppa", "source": "scrape", "url": "https://x.com/search?q=%24PPA&src=cashtag_click", "browser": true, "mode": "hash", "title": "Sector ETF momentum: Aerospace & Defense ($PPA) score 85", "sector": "Aerospace & Defense", "ticker": "PPA", "momentum_score": 85, "min_interval_sec": 1800, "enabled": true},
+    {"name": "sector_etf_momentum_slx", "source": "scrape", "url": "https://x.com/search?q=%24SLX&src=cashtag_click", "browser": true, "mode": "hash", "title": "Sector ETF momentum: Steel ($SLX) score 85", "sector": "Steel", "ticker": "SLX", "momentum_score": 85, "min_interval_sec": 1800, "enabled": true},
+    {"name": "sector_etf_momentum_xlk", "source": "scrape", "url": "https://x.com/search?q=%24XLK&src=cashtag_click", "browser": true, "mode": "hash", "title": "Sector ETF momentum: Technology ($XLK) score 81", "sector": "Technology", "ticker": "XLK", "momentum_score": 81, "min_interval_sec": 1800, "enabled": true},
+    {"name": "sector_etf_momentum_jets", "source": "scrape", "url": "https://x.com/search?q=%24JETS&src=cashtag_click", "browser": true, "mode": "hash", "title": "Sector ETF momentum: Global Jets ($JETS) score 79", "sector": "Global Jets", "ticker": "JETS", "momentum_score": 79, "min_interval_sec": 1800, "enabled": true},
+    {"name": "sector_etf_momentum_kbwp", "source": "scrape", "url": "https://x.com/search?q=%24KBWP&src=cashtag_click", "browser": true, "mode": "hash", "title": "Sector ETF momentum: Insurance ($KBWP) score 79", "sector": "Insurance", "ticker": "KBWP", "momentum_score": 79, "min_interval_sec": 1800, "enabled": true}
+  ]
+}

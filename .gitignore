@@ -1,0 +1,27 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+cookies.txt
+
+# Runtime state — regenerated every cycle, never source
+snapshots/
+artifacts/
+logs/
+.pollstate.json
+memory.json
+approval_queue.json
+*.sqlite
+*.db
+
+# Backups
+*.bak
+*.bak-*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS
+.DS_Store
